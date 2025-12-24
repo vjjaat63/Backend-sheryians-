@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="stylesheets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="w-full flex justify-end">
+
+        <a class="inline-block p-3 bg-red-600 rounded-lg " href="/logout"> Logout</a>
+    </div>
+        
+    <div class="m-3 p-2">
+        <% if (user) { %>
+            <span class="text-3xl">Hello , <%= user.name %>👋</span>
+            <p class="mb-4 text-2xl">You can create a new post </p>
+        <% } %>
+        <a href="/post" class="btn bg-blue-400 rounded-lg p-1 mt-4 mb-4">Post Now</a>
+    </div>
+    
+    <div class="m-3 p-3 flex flex-col">
+
+        <% if (user.posts.length>0) { %>
+            <% user.posts.reverse().forEach( (post) =>{ %>
+                <div class="flex flex-col w-1/2 mt-2 p-2 text-grey-499 border rounded-lg">
+                    
+                    <span>Description : <%= post.content  %> </span>    
+                    <span>Posted On : <%= post.createdAt  %></span>
+                    <div class="flex gap-3">
+                        <a href="/like/<%= post._id %>"> 👍<%= post.likes.length  %></a>
+                        <a href="/edit/<%= post._id %>"> edit  %></a>
+                        <a href="/delete/<%= post._id %>"> delete  %></a>    
+                    </div>
+                </div>
+            <%})  %>
+        <% } %>
+                
+    </div>
+
+</body>
+
+</html>

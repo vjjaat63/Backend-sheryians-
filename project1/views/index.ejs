@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create User</title>
+    <link rel="stylesheet" href="stylesheets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="min-h-screen p-3">
+        <form action="/create" method="post">
+            <input class="m-2 p-2 rounded-lg" type="text" name="username" placeholder="username">
+            <input class="m-2 p-2 rounded-lg" type="text" name="name" placeholder="name">
+            <input class="m-2 p-2 rounded-lg" type="number" name="age" placeholder="age">
+            <input class="m-2 p-2 rounded-lg" type="text" name="email" placeholder="email">
+            <input class="m-2 p-2 rounded-lg" type="text" name="password" placeholder="password">
+            <input class="m-2 p-2 bg-blue-500 rounded-lg" type="Submit" value="Create User">
+        </form>
+        <button class="bg-orange-500 m-2 p-2 rounded-lg"><a href="/login">Login</a></button>
+    </div>
+</body>
+
+</html>
