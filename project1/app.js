@@ -6,7 +6,8 @@ const postModel = require('./models/post');
 const bcrypt = require('bcrypt');
 const cookieParser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
-
+const upload = require("./config/multerconfig");
+const { fileLoader } = require('ejs');
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -158,4 +159,14 @@ app.get("/delete/:postid",isLoggedIn,async(req,res)=>{
     res.redirect("/profile");
 });
 
+app.get('/profile/upload',(req,res)=>{
+    res.render("profileupload");
+})
+
+app.post('/upload',isLoggedIn,upload.single("file"),async (req,res)=>{
+    const user = await userModel.findOne({email : req.user.email});
+    user.profilePic = req.file.filename;
+    await user.save();
+    res.redirect("/profile");
+});
 app.listen(3000);

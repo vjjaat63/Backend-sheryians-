@@ -17,9 +17,16 @@
         
     <div class="m-3 p-2">
         <% if (user) { %>
-            <span class="text-3xl">Hello , <%= user.name %>👋</span>
+            <div class="flex gap-3 mb-3">
+                <p class="w-10 h-10">
+                    <img class="w-full h-full object-cover rounded-lg overflow-hidden" src="/images/uploads/<%= user.profilePic%>" alt="">
+                </p>
+                <span class="text-3xl">Hello , <%= user.name %>👋</span>
+            </div>
             <p class="mb-4 text-2xl">You can create a new post </p>
         <% } %>
+
+        <a href="/profile/upload" class="btn bg-purple-400 rounded-lg p-1 m-4 mb-4">upload/edit profile pic</a>
         <a href="/post" class="btn bg-blue-400 rounded-lg p-1 mt-4 mb-4">Post Now</a>
     </div>
     
